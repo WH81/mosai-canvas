@@ -72,15 +72,7 @@ small {
 
 // 4. THE GLOBAL SECTION TITLE (Canonical source for Video, About, and Artist titles)
 .section-title {
-  @extend %gradient-title-base;
-  @include text-style-primary(clamp(2.5rem, 4vw + 1rem, 5rem), $font-xxxxxl, 0.9, 900);
-  padding-left: 0.05rem;
-  text-align: left;
-  word-break: break-word;
-  margin-top: 0;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
-  paint-order: fill markers stroke;
-  margin-bottom: $spacing-xl;
+  @include page-title;
 }
 
 .section-title__secondary {

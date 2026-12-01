@@ -9,7 +9,7 @@
   color: $text-color-light;
   padding-bottom: 2rem;
   font-size: 1rem;
-  border-top: none !important;
+  border-top: 1px solid rgba($text-color-light, 0.85);
   box-shadow: none !important;
 
   &__container {

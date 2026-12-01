@@ -1,33 +1,159 @@
-<section class="l-section">
+<section class="l-section contact-section" aria-labelledby="contact-title">
   <div class="contact-page">
-    <header class="contact-page__header">
-      <span class="contact-page__subtitle">Mosai Canvas // Direct</span>
-      <h1 class="contact-page__title section-title">Contact<br />Us</h1>
-    </header>
+    <div class="contact-page__intro">
+      <header class="contact-page__header">
+        <span class="contact-page__subtitle">Mosai Canvas // Direct</span>
+        <h1 class="contact-page__title" id="contact-title">Contact<br />Us</h1>
+        <p class="contact-page__tagline">Let's connect. We'd love to hear from you.</p>
+      </header>
+
+      <p class="contact-page__description">
+        Whether you're a fan, collaborator, or just curious, we'd love to hear
+        from you. Reach out—let's create something meaningful together.
+      </p>
+
+      <ul class="contact-details" aria-label="Contact options">
+        <li class="contact-detail">
+          <span class="contact-detail__icon" aria-hidden="true">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+          </span>
+          <div class="contact-detail__copy">
+            <h2>General Inquiries</h2>
+            <p>Questions, feedback, or just say hello.</p>
+          </div>
+        </li>
+
+        <li class="contact-detail">
+          <span class="contact-detail__icon" aria-hidden="true">
+            <i class="fas fa-handshake" aria-hidden="true"></i>
+          </span>
+          <div class="contact-detail__copy">
+            <h2>Collaborations</h2>
+            <p>Let's explore new ideas together.</p>
+          </div>
+        </li>
+
+        <li class="contact-detail">
+          <span class="contact-detail__icon" aria-hidden="true">
+            <i class="fas fa-calendar" aria-hidden="true"></i>
+          </span>
+          <div class="contact-detail__copy">
+            <h2>Tour &amp; Booking</h2>
+            <p>Bring Mosai Canvas to your event.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="contact-links-divider" role="separator" aria-hidden="true"></div>
+
+      <!--
+        Mirrors the Home page "get connected" structure. The shared components
+        render their own brand icons, URLs, and link attributes, so no anchors
+        are hand-written here.
+      -->
+      <div class="get-connected">
+        <div class="get-connected__card">
+          <div class="get-connected__links-group">
+            <div class="get-connected__social">
+              <h2 class="get-connected__title">Follow us</h2>
+              <app-social-links *ngIf="socialLinks" [socialLinks]="socialLinks"></app-social-links>
+            </div>
+
+            <div class="get-connected__streaming">
+              <h2 class="get-connected__title">Listen on</h2>
+              <app-streaming-links *ngIf="streamingLinks" [streamingLinks]="streamingLinks"></app-streaming-links>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="contact-card">
-      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
-        <div class="form-group">
-          <input type="text" id="name" formControlName="name" placeholder=" " />
-          <label for="name">Full Name <span class="required">*</span></label>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-group" [class.form-group--invalid]="(submitted || f.name.touched) && f.name.invalid">
+          <span class="form-group__icon" aria-hidden="true"><i class="fas fa-user" aria-hidden="true"></i></span>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            placeholder=" "
+            autocomplete="name"
+            aria-required="true"
+            [attr.aria-invalid]="(submitted || f.name.touched) && f.name.invalid"
+            [attr.aria-describedby]="(submitted || f.name.touched) && f.name.invalid ? 'name-error' : null" />
+          <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
+          <p class="error" id="name-error" role="alert" *ngIf="(submitted || f.name.touched) && f.name.invalid">
+            <ng-container *ngIf="f.name.hasError('required')">Please enter your name.</ng-container>
+            <ng-container *ngIf="!f.name.hasError('required') && f.name.hasError('minlength')">Name must be at least 2 characters.</ng-container>
+            <ng-container *ngIf="f.name.hasError('maxlength')">Name must be 50 characters or fewer.</ng-container>
+          </p>
         </div>
 
-        <div class="form-group">
-          <input type="email" id="email" formControlName="email" placeholder=" " />
-          <label for="email">Email <span class="required">*</span></label>
+        <div class="form-group" [class.form-group--invalid]="(submitted || f.email.touched) && f.email.invalid">
+          <span class="form-group__icon" aria-hidden="true"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder=" "
+            autocomplete="email"
+            aria-required="true"
+            [attr.aria-invalid]="(submitted || f.email.touched) && f.email.invalid"
+            [attr.aria-describedby]="(submitted || f.email.touched) && f.email.invalid ? 'email-error' : null" />
+          <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+          <p class="error" id="email-error" role="alert" *ngIf="(submitted || f.email.touched) && f.email.invalid">
+            <ng-container *ngIf="f.email.hasError('required')">Please enter your email address.</ng-container>
+            <ng-container *ngIf="!f.email.hasError('required') && f.email.hasError('email')">Please enter a valid email address.</ng-container>
+          </p>
         </div>
 
-        <div class="form-group">
-          <input type="text" id="subject" formControlName="subject" placeholder=" " />
-          <label for="subject">Subject</label>
+        <div class="form-group" [class.form-group--invalid]="(submitted || f.subject.touched) && f.subject.invalid">
+          <span class="form-group__icon" aria-hidden="true"><i class="fas fa-tag" aria-hidden="true"></i></span>
+          <input
+            type="text"
+            id="subject"
+            formControlName="subject"
+            placeholder=" "
+            autocomplete="off"
+            [attr.aria-invalid]="(submitted || f.subject.touched) && f.subject.invalid"
+            [attr.aria-describedby]="(submitted || f.subject.touched) && f.subject.invalid ? 'subject-error' : null" />
+          <label for="subject">Subject <span class="optional">(Optional)</span></label>
+          <p class="error" id="subject-error" role="alert" *ngIf="(submitted || f.subject.touched) && f.subject.invalid">
+            Subject must be 100 characters or fewer.
+          </p>
         </div>
 
-        <div class="form-group">
-          <textarea id="message" formControlName="message" placeholder=" "></textarea>
-          <label for="message">Message <span class="required">*</span></label>
+        <div class="form-group form-group--textarea" [class.form-group--invalid]="(submitted || f.message.touched) && f.message.invalid">
+          <span class="form-group__icon" aria-hidden="true"><i class="fas fa-comment-dots" aria-hidden="true"></i></span>
+          <textarea
+            id="message"
+            formControlName="message"
+            placeholder=" "
+            rows="5"
+            maxlength="1000"
+            aria-required="true"
+            [attr.aria-invalid]="(submitted || f.message.touched) && f.message.invalid"
+            [attr.aria-describedby]="(submitted || f.message.touched) && f.message.invalid ? 'message-error' : null"></textarea>
+          <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+          <p class="error" id="message-error" role="alert" *ngIf="(submitted || f.message.touched) && f.message.invalid">
+            <ng-container *ngIf="f.message.hasError('required')">Please enter a message.</ng-container>
+            <ng-container *ngIf="!f.message.hasError('required') && f.message.hasError('minlength')">Message must be at least 2 characters.</ng-container>
+            <ng-container *ngIf="f.message.hasError('maxlength')">Message must be 1,000 characters or fewer.</ng-container>
+          </p>
         </div>
 
-        <button type="submit" [disabled]="contactForm.invalid">Send Message</button>
+        <div class="contact-card__actions">
+          <button type="submit" [disabled]="contactForm.invalid || sending" [attr.aria-busy]="sending">
+            <span>{{ sending ? 'Sending…' : 'Send Message' }}</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <p class="contact-card__required-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
+        </div>
+
+        <div class="contact-card__status" role="status" aria-live="polite">
+          <p class="contact-card__message contact-card__message--success" *ngIf="successMessage">{{ successMessage }}</p>
+          <p class="contact-card__message contact-card__message--error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+        </div>
       </form>
     </div>
   </div>

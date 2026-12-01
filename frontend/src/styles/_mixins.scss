@@ -1,5 +1,22 @@
 @use 'variables' as *;
 
+// Page titles
+@mixin page-title {
+  margin: 8px 0;
+  background: $gradient-mosai-canvas;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-family: $font-family-primary;
+  font-size: clamp(3.7rem, 6vw, 5.25rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
 // Primary Typography Mixin
 @mixin text-style-primary($min, $max, $line-height, $weight) {
   font-size: clamp(#{$min}, 4vw + 1rem, #{$max});
