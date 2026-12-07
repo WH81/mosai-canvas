@@ -1,8 +1,14 @@
 @use "index" as *;
 
 .tour-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding-block: $spacing-lg;
+
   @include respond-min(md) {
-    max-width: 56rem;
+    gap: $spacing-xl;
+    padding-block: $spacing-xl;
   }
 }
 
@@ -64,22 +70,6 @@
 /* =========================
    Typography & Theme Binding
    ========================= */
-
-.editorial-label {
-  display: block;
-  font-family: $font-family-secondary;
-  font-size: $font-xxs;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  opacity: 0.55;
-  margin-bottom: $spacing-xs;
-  color: var(--section-text, #ffffff);
-
-  @include respond-max(md) {
-    display: none;
-  }
-}
 
 .date-value {
   @include text-style-primary(clamp(1.125rem, 0.5vw + 1rem, 1.5rem), $font-lg, 1, 800);

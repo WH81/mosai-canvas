@@ -25,6 +25,7 @@
   }
 
   &__content {
+    
     .get-connected__desc {
       color: rgba(255, 255, 255, 0.85);
       font-size: $font-md;
@@ -32,6 +33,11 @@
       margin: 0;
       line-height: 1.8;
       max-width: 440px;
+
+      @include respond-min(md) {
+        gap: $spacing-xl;
+        padding-block: $spacing-xl;
+      }
     }
   }
 

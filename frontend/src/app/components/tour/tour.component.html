@@ -8,10 +8,9 @@
           <div class="tour-card" *ngFor="let tour of tours">
             <div class="tour-card__grid">
               <div class="tour-card__date-col">
-                <span class="editorial-label"> Date </span>
-
+                
                 <span class="date-value">
-                  {{ tour.date | date : "MMM dd" }}
+                  {{ tour.date | date : "MMM dd, yyyy" }}
                 </span>
               </div>
 

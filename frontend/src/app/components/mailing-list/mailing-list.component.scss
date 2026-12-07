@@ -44,6 +44,11 @@
   &__content {
     display: flex;
     flex-direction: column;
+
+    @include respond-min(md) {
+      gap: $spacing-xl;
+      padding-block: $spacing-xl;
+    }
   }
 
   &__desc {

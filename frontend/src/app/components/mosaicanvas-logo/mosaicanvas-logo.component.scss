@@ -1,101 +1,3 @@
-// :host {
-//   display: block;
-//   width: 100%;
-// }
-
-// .logo-hero-container {
-//   position: relative;
-//   width: 100%;
-//   height: 100vh;
-//   min-height: 480px;
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   overflow: hidden;
-//   padding: 3rem 1rem;
-
-//   .logo-hero-container::after {
-//     content: "";
-//     position: absolute;
-//     left: 0;
-//     right: 0;
-//     bottom: 0;
-//     height: 35%;
-//     z-index: 1; // above the bg image, below the logo (z-index: 2)
-//     pointer-events: none;
-//     background: linear-gradient(
-//       to bottom,
-//       transparent 0%,
-//       rgba(10, 10, 12, 1) 50%,
-//       #0a0a0c 100%
-//     );
-//   }
-//   /* ==========================================================================
-//      1. BACKGROUND IMAGE LAYER
-//      Covers container. Mask fade & animation apply EXCLUSIVELY to this element.
-//      ========================================================================== */
-//   .hero-bg-img {
-//     position: absolute;
-//     inset: 0;
-//     z-index: 1;
-//     width: 100%;
-//     height: 100%;
-//     object-fit: cover;
-//     pointer-events: none;
-
-//     /* Bottom gradient mask applies ONLY to the background image */
-//     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
-//     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
-
-//     /* Continuous movement animation */
-//     // animation: heroPanZoom 12s ease-in-out infinite alternate;
-//     // transform-origin: center center;
-//     animation: heroKineticDrift 14s ease-in-out infinite alternate;
-//     transform-origin: 50% 50%;
-//   }
-
-//   /* ==========================================================================
-//      2. FOREGROUND LOGO GRAPHIC
-//      Positioned above the background (z-index: 2) with no mask applied.
-//      ========================================================================== */
-//   .cloudinary-logo-image,
-//   .logo-image-container {
-//     position: relative;
-//     z-index: 2; /* Sits ON TOP of the background image layer */
-//     max-width: 100%;
-//     height: auto;
-//     display: block;
-//     object-fit: contain;
-//   }
-// }
-
-// /* ==========================================================================
-//    3. ANIMATION KEYFRAMES
-//    ========================================================================== */
-// // @keyframes heroPanZoom {
-// //   0% {
-// //     transform: scale(1) translate(0, 0);
-// //   }
-// //   50% {
-// //     transform: scale(1.22) translate(-35px, -20px);
-// //   }
-// //   100% {
-// //     transform: scale(1.15) translate(30px, 20px);
-// //   }
-// // }
-// @keyframes heroKineticDrift {
-//   0% {
-//     transform: scale(1) translate(0, 0) rotate(0deg);
-//   }
-//   50% {
-//     transform: scale(1.25) translate(-40px, 25px) rotate(1.5deg);
-//   }
-//   100% {
-//     transform: scale(1.18) translate(35px, -25px) rotate(-1.5deg);
-//   }
-// }
-
-
 :host {
   display: block;
   width: 100%;
@@ -111,6 +13,7 @@
   align-items: center;
   overflow: hidden;
   padding: 3rem 1rem;
+  margin: 0 0 clamp(3rem, 10vw, 7rem);
 
   &::after {
     content: "";
@@ -121,12 +24,6 @@
     height: 15%;
     z-index: 1; // above bg image, below logo layers (z-index: 2)
     pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(10, 10, 12, 1) 50%,
-      #121212 100%
-    );
   }
 
   /* ==========================================================================
