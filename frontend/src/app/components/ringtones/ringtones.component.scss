@@ -11,6 +11,11 @@
 
   &__title-wrapper {
     padding-left: 0;
+
+    @include respond-min(md) {
+      gap: $spacing-xl;
+      padding-block: $spacing-xl;
+    }
   }
 
   &__slider {
